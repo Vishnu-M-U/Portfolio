@@ -44,6 +44,14 @@ export const site = {
   role: "Frontend Engineer",
   company: "Tarento Technologies",
   location: "Bengaluru, India",
+  /**
+   * Public origin of the deployed site (no trailing slash, no base path).
+   * Used for the canonical URL, social preview cards, sitemap and robots.txt.
+   * Override at build time with NEXT_PUBLIC_SITE_URL.
+   */
+  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://vishnu-m-u.github.io").replace(/\/+$/, ""),
+  description:
+    "Frontend Engineer in Bengaluru building enterprise web apps and multi-tenant SaaS platforms with React, Next.js and TypeScript.",
   email: "vishnumu29@gmail.com",
   /** Shows the "Available for opportunities" badges when true */
   available: true,
@@ -208,11 +216,12 @@ export const site = {
 
   learning: {
     heading: ["Curiosity keeps", "the code fresh."] as const,
-    sub: "Continuously growing across React, Next.js, Node.js and Generative AI.",
+    sub: "Continuously growing across React, Next.js, Node.js, frontend system design and Generative AI.",
     items: [
       { title: "React – The Complete Guide 2025 (incl. Next.js & Redux)", source: "Udemy" },
       { title: "Namaste React", source: "NamasteDev" },
       { title: "Namaste Node.js", source: "NamasteDev" },
+      { title: "Namaste Frontend System Design", source: "NamasteDev" },
       { title: "Google AI Essentials", source: "Coursera" },
     ] satisfies LearningItem[],
   },

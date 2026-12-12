@@ -16,7 +16,7 @@ const chipPositions = [
 export function Hero() {
   const { hero } = site
   return (
-    <section className="page-container relative grid items-center gap-12 pt-8 pb-28 lg:min-h-[calc(100svh-72px)] lg:grid-cols-[1.05fr_1fr] lg:pt-12">
+    <section className="page-container relative grid items-center overflow-x-clip gap-12 pt-8 pb-28 lg:min-h-[calc(100svh-72px)] lg:grid-cols-[1.05fr_1fr] lg:pt-12">
       <div>
         <Rise>
           {site.available && (
@@ -71,7 +71,7 @@ export function Hero() {
 
       <Rise delay={200} aria-hidden className="relative grid h-[400px] place-items-center perspective-[1200px] sm:h-[460px] lg:h-[520px]">
         <Orbit className="size-80 animate-spin-slow sm:size-[420px]" dot="bg-brand shadow-[0_0_16px_var(--brand)]" />
-        <Orbit className="h-[220px] w-[360px] animate-spin-slower sm:h-[300px] sm:w-[520px]" dot="bg-brand-2 shadow-[0_0_16px_var(--brand-2)]" />
+        <Orbit className="h-[220px] w-[330px] animate-spin-slower sm:h-[300px] sm:w-[520px]" dot="bg-brand-2 shadow-[0_0_16px_var(--brand-2)]" />
 
         <CodeWindow />
 

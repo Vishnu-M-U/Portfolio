@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next"
 import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google"
 
 import { ThemeProvider } from "@/components/theme-provider"
+import { ogImage } from "@/lib/og"
 import { site } from "@/lib/site"
 import "./globals.css"
 
@@ -17,13 +18,30 @@ const jetbrainsMono = JetBrains_Mono({
   weight: ["400", "500"],
 })
 
+const title = `${site.name} | ${site.role}`
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? ""
+
 export const metadata: Metadata = {
-  title: `${site.name} | ${site.role}`,
-  description: `Portfolio of ${site.name} — ${site.role.toLowerCase()} building fast, thoughtful web products.`,
+  metadataBase: new URL(site.url),
+  title,
+  description: site.description,
+  authors: [{ name: site.name, url: site.url }],
+  keywords: ["Frontend Engineer", "React", "Next.js", "TypeScript", site.name, site.location],
+  alternates: { canonical: `${basePath}/` },
   openGraph: {
-    title: `${site.name} | ${site.role}`,
-    description: `Portfolio of ${site.name}.`,
-    type: "website",
+    title,
+    description: site.description,
+    url: `${basePath}/`,
+    siteName: site.name,
+    locale: "en_IN",
+    type: "profile",
+    images: [{ url: `${basePath}/og.png`, ...ogImage }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description: site.description,
+    images: [{ url: `${basePath}/og.png`, alt: ogImage.alt }],
   },
 }
 

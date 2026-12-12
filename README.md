@@ -32,4 +32,11 @@ The site is configured as a **static export** — `npm run build` writes plain H
 - **GitHub Pages (project site `<user>.github.io/<repo>/`):** build with
   `NEXT_PUBLIC_BASE_PATH=/<repo> npm run build`, then publish `out/`.
 
+### Site URL (SEO & link previews)
+
+The canonical URL, social preview card (`/og.png`), `sitemap.xml` and `robots.txt` are built from
+`site.url` in `src/lib/site.ts` (default `https://vishnu-m-u.github.io`). If you deploy elsewhere,
+change it there or build with `NEXT_PUBLIC_SITE_URL=https://your-domain.com npm run build`
+(origin only; the base path is added automatically).
+
 `static-version/` contains the earlier plain HTML version for reference — delete it whenever you like.
