@@ -207,7 +207,7 @@ export const site = {
         description:
           "This site — a statically exported Next.js App Router project with a typed content file, light/dark theming and shadcn/ui components.",
         tags: ["Next.js", "TypeScript", "Tailwind CSS", "shadcn/ui"],
-        status: "In development",
+        status: "Live",
         hue: 275,
         preview: "cards",
       },
