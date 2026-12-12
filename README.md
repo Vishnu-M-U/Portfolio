@@ -1,36 +1,35 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Vishnu M U — Portfolio
 
-## Getting Started
+Personal portfolio built with **Next.js (App Router) + TypeScript + Tailwind CSS v4 + shadcn/ui**.
 
-First, run the development server:
+## Run locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install      # first time only
+npm run dev      # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Edit content
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Almost everything you'll want to change lives in **`src/lib/site.ts`** — name, role, links,
+experience, skills, projects, certifications and contact details. Anything in `[brackets]`
+is a placeholder.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| What | Where |
+| --- | --- |
+| Text & data | `src/lib/site.ts` |
+| Colours, fonts, animations | `src/app/globals.css` |
+| Page sections | `src/components/sections/*` |
+| Header / theme toggle | `src/components/site-header.tsx`, `theme-toggle.tsx` |
+| shadcn/ui primitives | `src/components/ui/*` (add more with `npx shadcn@latest add <name>`) |
 
-## Learn More
+## Build & deploy
 
-To learn more about Next.js, take a look at the following resources:
+The site is configured as a **static export** — `npm run build` writes plain HTML/CSS/JS to `out/`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- **Vercel / Netlify:** import the repo; defaults work.
+- **GitHub Pages (user site `<user>.github.io`):** publish the `out/` folder.
+- **GitHub Pages (project site `<user>.github.io/<repo>/`):** build with
+  `NEXT_PUBLIC_BASE_PATH=/<repo> npm run build`, then publish `out/`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+`static-version/` contains the earlier plain HTML version for reference — delete it whenever you like.

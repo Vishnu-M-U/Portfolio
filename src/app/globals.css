@@ -1,26 +1,261 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
+/* ---------------------------------------------------------------
+   Theme → Tailwind utilities
+   (bg-background, text-muted-foreground, text-brand, font-heading…)
+   --------------------------------------------------------------- */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  /* Portfolio-specific tokens */
+  --color-brand: var(--brand);
+  --color-brand-2: var(--brand-2);
+  --color-brand-3: var(--brand-3);
+  --color-faint: var(--faint);
+  --color-border-strong: var(--border-strong);
+  --color-surface: var(--surface);
+  --color-surface-alt: var(--surface-alt);
+  --color-code-key: var(--code-key);
+  --color-code-str: var(--code-str);
+  --color-code-bool: var(--code-bool);
+
+  --font-sans: var(--font-inter);
+  --font-heading: var(--font-space-grotesk);
+  --font-mono: var(--font-jetbrains-mono);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-spin-slow: spin 40s linear infinite;
+  --animate-spin-slower: spin 60s linear infinite reverse;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-pulse-ring: pulse-ring 2s infinite;
+  --animate-blink: blink 1s steps(1) infinite;
+  --animate-bob: bob 2s ease-in-out infinite;
+  --animate-line-in: line-in 0.4s var(--ease-out-expo) both;
+  --animate-rise: rise 0.9s var(--ease-out-expo) both;
+
+  @keyframes rise {
+    from { opacity: 0; translate: 0 28px; }
+    to { opacity: 1; translate: 0 0; }
+  }
+
+  @keyframes float { 50% { transform: translateY(-12px); } }
+  @keyframes pulse-ring {
+    0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--brand) 60%, transparent); }
+    70%, 100% { box-shadow: 0 0 0 10px transparent; }
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+  @keyframes bob { 50% { transform: translateY(4px); } }
+  @keyframes line-in {
+    from { opacity: 0; filter: blur(4px); }
+    to { opacity: 1; filter: blur(0); }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ---------------------------------------------------------------
+   Light theme (default when OS is light / user picks light)
+   --------------------------------------------------------------- */
+:root {
+  --radius: 0.75rem;
+
+  --background: #f7f8fb;
+  --foreground: #0d1220;
+  --card: rgb(255 255 255 / 0.75);
+  --card-foreground: #0d1220;
+  --popover: #ffffff;
+  --popover-foreground: #0d1220;
+  --primary: #0fa57c;
+  --primary-foreground: #ffffff;
+  --secondary: #ffffff;
+  --secondary-foreground: #0d1220;
+  --muted: rgb(15 23 42 / 0.05);
+  --muted-foreground: #566074;
+  --accent: rgb(15 23 42 / 0.05);
+  --accent-foreground: #0d1220;
+  --destructive: #dc2626;
+  --border: rgb(15 23 42 / 0.09);
+  --input: rgb(15 23 42 / 0.12);
+  --ring: #0fa57c;
+
+  --brand: #0fa57c;
+  --brand-2: #2f6fe4;
+  --brand-3: #7a52f0;
+  --faint: #8b93a5;
+  --border-strong: rgb(15 23 42 / 0.18);
+  --surface: #ffffff;
+  --surface-alt: #eff1f6;
+  --code-key: #8a3fd1;
+  --code-str: #0b8a72;
+  --code-bool: #b7791f;
+  --grid-line: rgb(15 23 42 / 0.04);
+  --shadow-float: 0 30px 70px -25px rgb(15 23 42 / 0.25);
+}
+
+/* ---------------------------------------------------------------
+   Dark theme
+   --------------------------------------------------------------- */
+.dark {
+  --background: #07090f;
+  --foreground: #eef1f7;
+  --card: rgb(255 255 255 / 0.035);
+  --card-foreground: #eef1f7;
+  --popover: #0d111b;
+  --popover-foreground: #eef1f7;
+  --primary: #34d3a6;
+  --primary-foreground: #04120d;
+  --secondary: rgb(255 255 255 / 0.06);
+  --secondary-foreground: #eef1f7;
+  --muted: rgb(255 255 255 / 0.06);
+  --muted-foreground: #8a93a6;
+  --accent: rgb(255 255 255 / 0.06);
+  --accent-foreground: #eef1f7;
+  --destructive: #f87171;
+  --border: rgb(255 255 255 / 0.08);
+  --input: rgb(255 255 255 / 0.12);
+  --ring: #34d3a6;
+
+  --brand: #34d3a6;
+  --brand-2: #5b9dff;
+  --brand-3: #9b7bff;
+  --faint: #5b6375;
+  --border-strong: rgb(255 255 255 / 0.16);
+  --surface: rgb(255 255 255 / 0.06);
+  --surface-alt: #0b0e17;
+  --code-key: #c792ea;
+  --code-str: #7fdbca;
+  --code-bool: #ffcb6b;
+  --grid-line: rgb(255 255 255 / 0.025);
+  --shadow-float: 0 30px 80px -20px rgb(0 0 0 / 0.6);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply scroll-smooth font-sans;
+    scroll-padding-top: 80px;
+    overflow-x: clip;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    transition: background-color 0.4s, color 0.4s;
+  }
+  h1, h2, h3 {
+    @apply font-heading tracking-tight;
+  }
+  ::selection {
+    background: var(--brand);
+    color: var(--primary-foreground);
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+/* ---------------------------------------------------------------
+   Custom utilities
+   --------------------------------------------------------------- */
+@utility bg-brand-gradient {
+  background-image: linear-gradient(100deg, var(--brand) 0%, var(--brand-2) 60%, var(--brand-3) 100%);
+}
+@utility text-gradient {
+  background-image: linear-gradient(100deg, var(--brand) 0%, var(--brand-2) 60%, var(--brand-3) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@utility bg-grid {
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 75%);
+}
+@utility page-container {
+  width: min(1180px, 100% - 32px);
+  margin-inline: auto;
+  @media (width >= 48rem) {
+    width: min(1180px, 100% - 48px);
+  }
+}
+@utility shadow-float {
+  box-shadow: var(--shadow-float);
+}
+@utility kicker {
+  font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+/* Scroll reveal (driven by <Reveal />) */
+.reveal {
+  opacity: 0;
+  translate: 0 28px;
+  transition: opacity 0.9s var(--ease-out-expo), translate 0.9s var(--ease-out-expo);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal[data-shown="true"] {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* Cursor spotlight (driven by <Spotlight />) */
+.spotlight {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0;
+  background: radial-gradient(400px circle at var(--mx, 50%) var(--my, 50%), color-mix(in oklab, var(--brand) 10%, transparent), transparent 60%);
+  transition: opacity 0.3s;
+}
+.spotlight:hover::before {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; translate: 0 0; }
 }

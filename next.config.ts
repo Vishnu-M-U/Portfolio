@@ -1,9 +1,18 @@
-import type { NextConfig } from "next";
+import type { NextConfig } from "next"
+
+/**
+ * Static export: `npm run build` writes a plain HTML/CSS/JS site to `out/`,
+ * which can be hosted anywhere (GitHub Pages, Netlify, Vercel, S3…).
+ *
+ * For a GitHub Pages *project* site (https://<user>.github.io/<repo>/),
+ * build with NEXT_PUBLIC_BASE_PATH=/<repo>.
+ */
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH || undefined
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  output: "export",
+  basePath,
+  images: { unoptimized: true },
   reactCompiler: true,
   turbopack: {
     rules: {
@@ -13,6 +22,6 @@ const nextConfig: NextConfig = {
       },
     },
   },
-};
+}
 
-export default nextConfig;
+export default nextConfig
