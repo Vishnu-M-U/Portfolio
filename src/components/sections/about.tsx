@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowUpRight } from "lucide-react"
+import { ArrowUpRight } from "lucide-react"
 
 import { Reveal } from "@/components/motion"
 import { SectionHeading } from "@/components/section-heading"
@@ -32,8 +32,14 @@ export function About() {
                   <ArrowUpRight className="size-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </a>
               ))}
-              <a href={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${site.resumeUrl}`} download className={linkClass}>
-                Resume <ArrowDown className="size-3.5" />
+              <a
+                href={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${site.resumeUrl}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={linkClass}
+              >
+                Resume
+                <ArrowUpRight className="size-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
             </div>
           </Reveal>
